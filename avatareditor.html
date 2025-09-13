@@ -1,0 +1,57 @@
+<!-- frontend/components/Common/avatareditor.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoPlay — Avatar Editor</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../Auth/login.html">Login</a>
+      <a href="../Auth/register.html">Register</a>
+      <a href="../Student/quizlist.html">Quizzes</a>
+      <a href="../Student/leaderboard.html">Leaderboard</a>
+      <a href="../Teacher/dashboard.html">Dashboard</a>
+      <a href="avatareditor.html">Avatar Editor</a>
+      <a href="certificatedownload.html">Certificates</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Avatar Editor</h2>
+      <p>Upload an avatar or choose one (demo UI)</p>
+      <input type="file" accept="image/*" id="avatarInput" />
+      <div style="margin-top:12px;">
+        <img id="avatarPreview" src="" alt="" style="max-width:140px;border-radius:8px;display:none;box-shadow:0 10px 20px rgba(0,0,0,0.5);" />
+      </div>
+    </div>
+  </main>
+
+  <script src="../../main.js"></script>
+  <script>
+    // preview avatar locally
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+    avatarInput && avatarInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        avatarPreview.src = r.result;
+        avatarPreview.style.display = 'block';
+        localStorage.setItem('ecoAvatar', r.result);
+      };
+      r.readAsDataURL(f);
+    });
+    window.addEventListener('load', () => {
+      const saved = localStorage.getItem('ecoAvatar');
+      if (saved) { avatarPreview.src = saved; avatarPreview.style.display = 'block'; }
+    });
+  </script>
+</body>
+</html>

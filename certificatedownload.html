@@ -1,0 +1,75 @@
+<!-- frontend/components/Common/certificatedownload.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoPlay — Certificates</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../Auth/login.html">Login</a>
+      <a href="../Auth/register.html">Register</a>
+      <a href="../Student/quizlist.html">Quizzes</a>
+      <a href="../Student/leaderboard.html">Leaderboard</a>
+      <a href="../Teacher/dashboard.html">Dashboard</a>
+      <a href="avatareditor.html">Avatar Editor</a>
+      <a href="certificatedownload.html">Certificates</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Certificate Generator</h2>
+      <p>Enter name and generate a certificate image to download.</p>
+
+      <input id="certName" type="text" placeholder="Recipient name" />
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="generateCert()">Generate</button>
+        <a id="downloadLink" class="btn" style="display:none;" download="EcoPlay_Certificate.png">Download</a>
+      </div>
+
+      <div style="margin-top:16px;">
+        <canvas id="certCanvas" width="1200" height="675" style="max-width:100%; border-radius:8px; box-shadow:0 12px 30px rgba(0,0,0,0.5);"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../main.js"></script>
+  <script>
+    function generateCert(){
+      const name = (document.getElementById('certName').value || 'Participant').trim();
+      const canvas = document.getElementById('certCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // background
+      ctx.fillStyle = '#012a4a';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      // title
+      ctx.fillStyle = '#e6f7ff';
+      ctx.font = '36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('EcoPlay Certificate of Achievement', canvas.width/2, 120);
+
+      // recipient
+      ctx.font = '48px sans-serif';
+      ctx.fillStyle = '#fff';
+      ctx.fillText(name, canvas.width/2, 300);
+
+      // date
+      ctx.font = '20px sans-serif';
+      ctx.fillStyle = '#dff6ff';
+      const date = new Date().toLocaleDateString();
+      ctx.fillText(`Date: ${date}`, canvas.width/2, 360);
+
+      const link = document.getElementById('downloadLink');
+      link.href = canvas.toDataURL('image/png');
+      link.style.display = 'inline-block';
+    }
+  </script>
+</body>
+</html>
